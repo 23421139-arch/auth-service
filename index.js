@@ -23,8 +23,10 @@ const UserSchema = new mongoose.Schema({
 
 const User = mongoose.model('User', UserSchema);
 
-// REGISTER
-app.post('/auth/register', async (req, res) => {
+// --- PERUBAHAN ADA DI SINI (HAPUS /auth) ---
+
+// REGISTER (Sekarang di /register)
+app.post('/register', async (req, res) => {
   try {
     const { name, email, password } = req.body;
     const existingUser = await User.findOne({ email });
@@ -39,8 +41,8 @@ app.post('/auth/register', async (req, res) => {
   }
 });
 
-// LOGIN
-app.post('/auth/login', async (req, res) => {
+// LOGIN (Sekarang di /login)
+app.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
     const user = await User.findOne({ email });
